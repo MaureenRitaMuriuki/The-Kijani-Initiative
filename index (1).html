@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kijani – Live green. Earn real value.</title>
+<style>
+:root{--bg:#f4f8f1;--card:#fff;--ink:#12281c;--mute:#5b6f62;--g1:#0f7a3d;--g2:#2fb463;--gold:#f2b705;--red:#c8372d;--line:#dbe7d9;--hero:linear-gradient(160deg,#0b5a2e,#1a9a52 60%,#7fd18b);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1710;--card:#14251a;--ink:#e8f4ea;--mute:#93aa99;--line:#23392a;--g1:#38c773;--g2:#2fb463}}
+:root[data-theme="dark"]{--bg:#0c1710;--card:#14251a;--ink:#e8f4ea;--mute:#93aa99;--line:#23392a;--g1:#38c773;--g2:#2fb463}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:8px 12px;overflow-x:auto}
+nav b{color:var(--g1);margin-right:auto;font-size:18px;white-space:nowrap}nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:20px;white-space:nowrap}nav a:hover{background:var(--line)}
+.hero{background:var(--hero);color:#fff;padding:56px 0 72px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(32px,7vw,56px);line-height:1.05;margin:0 0 12px}.hero p{max-width:540px;font-size:18px;opacity:.95}
+.btn{display:inline-block;border:0;border-radius:26px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;background:var(--gold);color:#2a2000;text-decoration:none}
+.btn.o{background:transparent;color:#fff;border:2px solid #fff;margin-left:8px}
+.leaf{position:absolute;font-size:28px;opacity:.5;animation:fall 9s linear infinite}
+@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(520px) rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:-40px;position:relative}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.stat b{font-size:26px;color:var(--g1);display:block}.stat span{font-size:13px;color:var(--mute)}
+section{padding:36px 0}h2{margin:0 0 4px;font-size:26px}.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.act{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;transition:.15s}
+.act:hover{border-color:var(--g2);transform:translateY(-2px)}.act i{font-size:28px;font-style:normal;display:block}.act small{color:var(--mute)}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,var(--g1),var(--gold));width:0;transition:width .6s}
+.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{padding:6px 12px;border-radius:20px;background:var(--line);font-size:13px;opacity:.5}.badge.on{background:var(--gold);color:#2a2000;opacity:1;font-weight:700}
+.shop{display:flex;justify-content:space-between;align-items:center;gap:10px}.shop h4{margin:0}.shop small{color:var(--mute)}
+.shop button{background:var(--g1);color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer}.shop button:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+.blk{font:12px ui-monospace,Menlo,monospace;background:var(--bg);border-left:4px solid var(--g2);padding:8px 10px;margin:6px 0;border-radius:6px;overflow-wrap:anywhere}
+.lb{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.lb .bar{flex:1}.lb.me{font-weight:700;color:var(--g1)}
+.pop{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-size:28px;font-weight:800;color:var(--g1);pointer-events:none;animation:up 1.2s forwards;z-index:9}
+@keyframes up{to{transform:translate(-50%,-90px);opacity:0}}
+.note{font-size:12px;color:var(--mute)}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}.chip.on{background:var(--g1);border-color:var(--g1);color:#fff}.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--line);color:var(--g1);margin-right:4px}.tag.ke{background:#c8372d;color:#fff}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.inp{width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}.pc{display:flex;align-items:center;gap:8px;margin:5px 0;cursor:pointer;font-size:14px}.pc .bar{flex:1}.pc.sel{font-weight:700;color:var(--g1)}a.src{color:var(--g1);font-weight:600}nav{border-bottom:4px solid;border-image:linear-gradient(90deg,#111 0 30%,#c8372d 30% 55%,#0f7a3d 55%) 1}
+.card,.stat{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--g1);color:#fff;padding:12px 18px;border-radius:24px;font-weight:700;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:tin .3s}
+@keyframes tin{from{opacity:0;transform:translate(-50%,20px)}}
+.cf{position:fixed;top:-12px;width:9px;height:14px;z-index:25;border-radius:2px;animation:cf 2s ease-in forwards;pointer-events:none}
+@keyframes cf{to{transform:translateY(105vh) rotate(720deg)}}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center;padding:16px}#modal.show{display:flex}
+footer{padding:28px 0 40px;text-align:center;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<nav><b>🌿 Kijani</b><span class="tag" id="me" style="cursor:pointer" onclick="openProfile()"></span><a href="#journey">Journey</a><a href="#track">Track</a><a href="#redeem">Redeem</a><a href="#recycle">Recycle</a><a href="#centre">Community</a><a href="#calendar">Calendar</a><a href="#insights">Insights</a><a href="#community">Challenges</a><a href="#chain">Ledger</a><a href="#how">How it works</a></nav>
+
+<header class="hero"><div id="leaves"></div>
+<div class="wrap"><h1>Live green.<br>Earn real value.</h1>
+<p>Kijani turns everyday eco choices across Kenya, from the matatu ride to the jiko, into verified carbon savings and points you spend at shops near you. Karibu!</p>
+<a class="btn" href="#track">Start earning</a><a class="btn o" href="#how">How it works</a></div></header>
+
+<div class="wrap">
+<div class="stats">
+<div class="stat"><b id="sPts">0</b><span>Kijani Points</span></div>
+<div class="stat"><b id="sKg">0</b><span>kg CO₂ saved</span></div>
+<div class="stat"><b id="sStreak">0</b><span>day streak 🔥</span></div>
+<div class="stat"><b id="sKes">0</b><span>KES value earned</span></div>
+</div>
+
+<section id="journey"><h2>Your journey</h2><p class="sub">Finish daily quests, keep your streak and level up.</p>
+<div class="grid"><div class="card" id="prof"></div><div class="card"><h3 style="margin-top:0">Daily quests</h3><div id="quests"></div><p class="note">New quests every day. Your streak boost applies to every action.</p></div><div class="card" id="weekly"></div></div>
+<h3>Achievements</h3><div class="stats" style="margin-top:0" id="ach"></div>
+<h3>Your impact in real life</h3><div class="stats" style="margin-top:0" id="eq"></div><p class="note">Rough equivalents: a tree absorbs about 21 kg CO₂ a year, a car emits about 0.2 kg per km, a phone charge about 8 g.</p></section>
+<section id="track"><h2>Your impact today</h2><p class="sub">Tap what you did. Each action is logged and earns points (10 pts per kg CO₂ saved).</p>
+<div class="grid">
+<div class="card"><h3 style="margin-top:0">Log an eco action</h3><div class="acts" id="acts"></div><p class="note">Estimates are illustrative. A production version would use verified emission factors.</p></div>
+<div class="card" style="text-align:center"><h3 style="margin-top:0">Your tree</h3>
+<svg id="tree" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Growing tree"></svg>
+<div><b id="lvl">Mche · Seedling</b></div><div class="bar" style="margin:8px 0"><div id="lvlBar"></div></div><div class="note" id="lvlTxt"></div>
+<h3>Badges</h3><div class="badges" id="badges"></div></div>
+</div></section>
+
+<section id="redeem"><h2>Redeem at eco shops</h2><p class="sub">Real Kenyan green businesses we want on the platform. They are not partners yet, so voucher values are proposals to pitch them. Payout via M-Pesa is planned.</p>
+<div class="grid" id="shops"></div></section>
+
+<section id="recycle"><h2>Where to recycle</h2><p class="sub">Glass, plastic and refill points in Kenya. Log “Returned glass bottles” after a drop-off to earn points. Call ahead, as hours and accepted items change.</p><div class="chips" id="recChips"></div><div class="grid" id="recList"></div><p class="note">Sources: <a class="src" href="https://www.standardmedia.co.ke/business/article/2001328190/retailers-step-up-public-participation-in-plastic-recycling" target="_blank" rel="noopener">PETCO drop-offs</a> · <a class="src" href="https://beta.nation.co.ke/kenya/business/enterprise/how-mokomaya-start-up-is-breathing-new-life-into-waste-glass-bottles-5238472" target="_blank" rel="noopener">MokoMaya</a> · <a class="src" href="https://beta.nation.co.ke/kenya/business/enterprise/two-sisters-driving-eco-friendly-cleaning-to-promote-sustainable-wellness-5299224" target="_blank" rel="noopener">Grounded refills</a> · <a class="src" href="https://www.standardmedia.co.ke/entertainment/enterprise/article/2001559516/the-city-startup-building-trade-from-broken-glass" target="_blank" rel="noopener">Ardagh &amp; glass data</a></p></section>
+<section id="centre"><h2>Community centre</h2><p class="sub">Rallies, conferences, clean-ups and meetups. RSVP for +20 pts, host one for +30 pts.</p><div class="grid"><div class="card"><h3 style="margin-top:0">Upcoming</h3><div id="evList"></div></div><div class="card"><h3 style="margin-top:0">Post an event</h3><input class="inp" id="evT" placeholder="Event title"><select class="inp" id="evTy"><option>Rally</option><option>Conference</option><option>Meetup</option><option>Clean-up</option><option>Tree planting</option></select><input class="inp" id="evC" placeholder="County or town"><input class="inp" id="evD" placeholder="Date and time"><button class="btn" style="background:var(--g1);color:#fff" onclick="postEv()">Post event</button><p class="note">Events you post are saved on this device only in this prototype. Sample posts are placeholders.</p></div></div></section>
+<section id="calendar"><h2>Eco calendar</h2><p class="sub">Important eco days, with Kenya’s own at the top of the list when they apply.</p><div class="chips"><button class="chip on" id="calAll" onclick="calF(0)">All days</button><button class="chip" id="calKe" onclick="calF(1)">🇰🇪 Kenya only</button></div><div class="card" id="calList"></div></section>
+<section id="insights"><h2>Insights</h2><p class="sub">Fresh numbers, research and Kenyan green growth.</p><div class="grid" id="insTiles"></div><h3>Who emits what? CO₂ per person (tonnes)</h3><div class="card"><div id="pcBars"></div><p id="pcTxt" style="font-weight:700;color:var(--g1)"></p><p class="note">Years differ by country: Kenya and South Africa 2024, India and US 2025, UK, China and Australia 2022, world 2026 projection. Sources: Global Carbon Project, Worldometer, EDGAR. Tap a bar to compare.</p></div><h3>Papers, news and growth</h3><div class="card" id="news"></div></section>
+<section id="chain"><h2>Transparent ledger</h2><p class="sub">Every action and redemption is sealed into a block linked to the one before. Change one record and every hash after it breaks.</p>
+<div class="card"><div id="blocks"></div><button class="btn" id="verify" style="margin-top:8px;background:var(--g1);color:#fff">Verify chain</button> <span id="vres" class="note"></span>
+<p class="note">Demo uses a simple in-browser hash. The next step is anchoring batches on a low-fee public chain.</p></div></section>
+
+<section id="community"><h2>Community challenge</h2><p class="sub">Counties compete this week: total kg CO₂ saved. Sample data.</p>
+<div class="card" id="lb"></div></section>
+
+<section id="how"><h2>How Kijani works</h2><div class="grid">
+<div class="card"><h3>1 · Act</h3>Walk, cook clean, recycle, plant, compost. Log it in seconds.</div>
+<div class="card"><h3>2 · Verify</h3>Actions are recorded on a tamper-evident ledger. Partners and carbon buyers can audit it.</div>
+<div class="card"><h3>3 · Earn</h3>Points reward real savings. Aggregated, verified savings can be sold as carbon credits, with a fair share returning to users.</div>
+<div class="card"><h3>4 · Redeem</h3>Spend at local eco shops or cash out through M-Pesa. Lower middlemen means lower credit costs.</div></div></section>
+</div>
+
+<div id="modal"><div class="card" id="mbox" style="max-width:380px;width:100%;text-align:center"></div></div>
+<footer>Kijani · Made in Kenya 🇰🇪 · Prototype for demonstration</footer>
+
+<script>
+const ACTS=[["🚌","Matatu or SGR instead of car",2.1],["🚶","Walked or cycled 3 km",0.6],["🍲","Cooked with LPG or clean jiko",1.5],["♻️","Recycled plastic bottles",0.5],["🌳","Planted a tree",10],["🥬","Composted kitchen waste",0.8],["🛍️","Used a reusable kiondo or bag",0.2],["☀️","Used solar light or power",0.9],["🍾","Returned glass bottles to a drop-off",0.4]];
+const SHOPS=[["🧺","ECANDI Eco-shop","Rosslyn, Nairobi","KES 150 eco voucher",300],["🫙","Greenthing Kenya","Nairobi","KES 200 upcycled glassware voucher",400],["🧼","Grounded refill points","Lang’ata Link · Shamba Café · Kilifi","Free home-care refill",200],["🥂","MokoMaya Home Décor","Dagoretti, Nairobi","KES 250 bottle-décor voucher",500],["♻️","Taka Earth Taka Stand","Quickmart branches, Nairobi","Bonus points on drop-off",100],["🍾","Chupa Zone","Kisii","KES 100 voucher",250]];const OLD_SHOPS=[["🥕","Mboga Fresh Organics","Westlands, Nairobi","KES 100 off produce",300],["🧴","Soko Refill Station","Kisumu","Free soap refill",200],["💡","Jua Solar Lanterns","Nakuru","KES 250 off a lantern",600],["🌱","Miti Nursery","Karen, Nairobi","Free indigenous seedling",150],["☕","Kahawa Green Café","Mombasa","Free coffee",120],["🚲","Baiskeli Repairs","Eldoret","KES 200 off service",450]];
+const LV=[[0,"Mche · Seedling"],[100,"Chipukizi · Sprout"],[400,"Mti · Tree"],[1000,"Msitu · Forest"]];
+const BAD=[["First step",1,"n"],["Eco week",3,"s"],["10 kg club",10,"k"],["Tree hugger",1,"t"],["Msitu Hero",1000,"p"]];
+let S={pts:0,kg:0,streak:0,last:"",earned:0,trees:0,n:0,chain:[]};
+try{const r=localStorage.getItem("kijani");if(r)S=JSON.parse(r)}catch(e){}
+const $=id=>document.getElementById(id);
+function hash(s){let h=2166136261,o="";for(let k=0;k<4;k++){for(let i=0;i<s.length;i++){h^=s.charCodeAt(i)+k;h=Math.imul(h,16777619)>>>0}o+=h.toString(16).padStart(8,"0")}return o}
+function addBlock(type,data){const prev=S.chain.length?S.chain[S.chain.length-1].h:"0".repeat(32);const t=new Date().toISOString().slice(0,16).replace("T"," ");const b={i:S.chain.length,t,type,data,prev};b.h=hash(b.i+b.t+type+data+prev);S.chain.push(b)}
+function save(){try{localStorage.setItem("kijani",JSON.stringify(S))}catch(e){}}
+function pop(txt){const d=document.createElement("div");d.className="pop";d.textContent=txt;document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+function logAct(i){const a=ACTS[i];const p=Math.round(a[2]*10);S.pts+=p;S.kg=+(S.kg+a[2]).toFixed(1);S.earned+=p/3;S.n++;if(i==4)S.trees++;
+const today=new Date().toDateString();if(S.last!==today){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=today}
+addBlock("EARN",a[1]+" +"+p+" pts");pop("+"+p+" pts 🌿");save();render()}
+function redeem(i){const s=SHOPS[i];if(S.pts<s[4])return;S.pts-=s[4];addBlock("REDEEM",s[1]+" -"+s[4]+" pts");pop("Voucher unlocked 🎉");save();render()}
+function tree(){const t=S.kg;const sc=Math.min(1,.25+t/40);let h='<ellipse cx="100" cy="186" rx="70" ry="8" fill="#8a6a43" opacity=".3"/>';
+h+='<g transform="translate(100 186) scale('+sc+') translate(-100 -186)"><rect x="93" y="110" width="14" height="76" rx="5" fill="#7a5230"/>';
+const c=t<2?['#4fbf72']:['#1a9a52','#2fb463','#7fd18b'];
+[[100,90,46,0],[70,110,32,1],[132,108,34,1],[100,60,32,2]].forEach(([x,y,r,k])=>{h+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c[Math.min(k,c.length-1)]+'"/>'});
+if(t>=10)h+='<circle cx="82" cy="95" r="5" fill="#f2b705"/><circle cx="120" cy="80" r="5" fill="#f2b705"/><circle cx="108" cy="115" r="5" fill="#f2b705"/>';
+$("tree").innerHTML=h+'</g>'}
+function render(){
+$("sPts").textContent=S.pts;$("sKg").textContent=S.kg;$("sStreak").textContent=S.streak;$("sKes").textContent=Math.round(S.earned);
+const tot=S.pts;let li=0;LV.forEach((l,i)=>{if(S.kg*10>=l[0])li=i});const nx=LV[li+1];
+$("lvl").textContent=LV[li][1];$("lvlBar").style.width=nx?Math.min(100,(S.kg*10-LV[li][0])/(nx[0]-LV[li][0])*100)+"%":"100%";
+$("lvlTxt").textContent=nx?Math.max(0,nx[0]-Math.round(S.kg*10))+" pts to "+nx[1].split(" · ")[0]:"Top level reached!";
+tree();
+const st={n:S.n,s:S.streak,k:S.kg,t:S.trees,p:S.kg*10};
+$("badges").innerHTML=BAD.map(b=>'<span class="badge'+(st[b[2]]>=b[1]?' on':'')+'">'+b[0]+'</span>').join("");
+$("shops").innerHTML=SHOPS.map((s,i)=>'<div class="card shop"><div><div style="font-size:26px">'+s[0]+'</div><h4>'+s[1]+'</h4><small>'+s[2]+'<br>'+s[3]+'</small></div><button '+(S.pts<s[4]?'disabled':'')+' onclick="redeem('+i+')">'+s[4]+' pts</button></div>').join("");
+$("blocks").innerHTML=S.chain.length?S.chain.slice(-5).reverse().map(b=>'<div class="blk">#'+b.i+' · '+b.t+' · '+b.type+' · '+b.data+'<br>hash '+b.h.slice(0,16)+'… ← '+b.prev.slice(0,8)+'…</div>').join(""):'<p class="note">No blocks yet. Log an action to mint your first block.</p>';
+const L=[["Nairobi",420],["Kisumu",310],["Mombasa",285],["Nakuru",240],["Eldoret",190],["You",S.kg]].sort((a,b)=>b[1]-a[1]);const mx=L[0][1]||1;
+$("lb").innerHTML=L.map((l,i)=>'<div class="lb'+(l[0]=="You"?' me':'')+'"><span style="width:24px">'+(i+1)+'</span><span style="width:70px">'+l[0]+'</span><div class="bar"><div style="width:'+(l[1]/mx*100)+'%"></div></div><span>'+l[1]+' kg</span></div>').join("")}
+$("acts").innerHTML=ACTS.map((a,i)=>'<button class="act" onclick="logAct('+i+')"><i>'+a[0]+'</i>'+a[1]+'<br><small>'+a[2]+' kg · '+Math.round(a[2]*10)+' pts</small></button>').join("");
+$("verify").onclick=()=>{let ok=true;S.chain.forEach((b,i)=>{const pv=i?S.chain[i-1].h:"0".repeat(32);if(b.prev!==pv||b.h!==hash(b.i+b.t+b.type+b.data+b.prev))ok=false});$("vres").textContent=ok?"✅ Chain intact ("+S.chain.length+" blocks)":"❌ Chain broken"};
+$("leaves").innerHTML=Array.from({length:9},(_,i)=>'<span class="leaf" style="left:'+(i*11+3)+'%;animation-delay:-'+i*1.1+'s">🍃</span>').join("");
+S.rsvp=S.rsvp||[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REC=[["🍾","Bottles Logistics EA","Nairobi","glass","Industrial recycler turning waste glass into cullet. Best for bulk loads."],["🏭","Ardagh Glass Packaging Africa","Nairobi","glass","Takes in waste glass for new bottles, about 15,000 tonnes a year, mostly via collectors."],["♻️","PETCO Kenya drop-off","Capital Centre (Naivas), Nairobi","plastic glass","Public drop-off for plastic and shampoo bottles, plus glass bottles."],["🧺","Taka Earth Taka Stand","Quickmart branches, Nairobi","plastic glass","Drop off sorted glass bottles, plastic containers and cans."],["🎨","MokoMaya Home Décor","Dagoretti, Nairobi","glass","Turns bottles into décor. Accepts drop-offs; call and share your location."],["🫙","Greenthing Kenya","Nairobi","glass refill","Upcycles glass, fabric and plastic into home goods and cleaning products."],["🧼","Grounded refill points","Lang’ata Link, ECANDI, Shamba Café; Kilifi","refill","Refill your cleaning supplies and skip new plastic."],["🍾","Karen–Langata bottle bank","Langata Link complex","glass","Reported as a community bottle bank run by KLDA. Confirm it is still running."],["🍾","Chupa Zone","Kisii","glass","Glass bottle waste business started in late 2024."]];
+let recF="all";
+function renderRec(){$("recChips").innerHTML=["all","glass","plastic","refill"].map(m=>'<button class="chip'+(m==recF?' on':'')+'" onclick="recF=\''+m+'\';renderRec()">'+m[0].toUpperCase()+m.slice(1)+'</button>').join("");$("recList").innerHTML=REC.filter(r=>recF=="all"||r[3].includes(recF)).map(r=>'<div class="card"><div style="font-size:26px">'+r[0]+'</div><h4 style="margin:4px 0">'+r[1]+'</h4><small class="note">📍 '+r[2]+'</small><p style="margin:6px 0">'+r[4]+'</p>'+r[3].split(" ").map(t=>'<span class="tag">'+t+'</span>').join("")+'</div>').join("")}
+let EV=null;try{EV=JSON.parse(localStorage.getItem("kijani_ev"))}catch(e){}
+if(!EV)EV=[{id:1,t:"Karura Forest tree planting and walk (sample)",ty:"Tree planting",c:"Nairobi",d:"Date TBC",n:0},{id:2,t:"Nairobi River clean-up (sample)",ty:"Clean-up",c:"Nairobi",d:"Date TBC",n:0},{id:3,t:"Green innovation meetup (sample)",ty:"Meetup",c:"Kisumu",d:"Date TBC",n:0}];
+function saveEv(){try{localStorage.setItem("kijani_ev",JSON.stringify(EV))}catch(e){}}
+function renderEv(){$("evList").innerHTML=EV.map(e=>'<div class="row"><div><span class="tag">'+esc(e.ty)+'</span><b>'+esc(e.t)+'</b><br><small class="note">📍 '+esc(e.c)+' · 🗓 '+esc(e.d)+' · '+e.n+' going</small></div><button class="chip'+(S.rsvp.includes(e.id)?' on':'')+'" onclick="rsvp('+e.id+')">'+(S.rsvp.includes(e.id)?'Going ✓':'RSVP')+'</button></div>').join("")}
+function rsvp(id){if(S.rsvp.includes(id))return;const e=EV.find(x=>x.id==id);e.n++;S.rsvp.push(id);S.pts+=20;addBlock("EVENT","RSVP: "+e.t+" +20 pts");pop("+20 pts 🤝");saveEv();save();render();renderEv()}
+function postEv(){const t=$("evT").value.trim();if(!t)return;EV.unshift({id:Date.now(),t:t.slice(0,80),ty:$("evTy").value,c:($("evC").value||"Kenya").slice(0,40),d:($("evD").value||"Date TBC").slice(0,40),n:0});S.pts+=30;addBlock("EVENT","Hosted: "+t.slice(0,40)+" +30 pts");pop("+30 pts 📣");$("evT").value="";saveEv();save();render();renderEv()}
+const CAL=[[12,5,"World Soil Day",0],[12,11,"International Mountain Day",0],[1,26,"International Day of Clean Energy",0],[2,2,"World Wetlands Day",0],[3,3,"World Wildlife Day",1],[3,21,"International Day of Forests",1],[3,22,"World Water Day",0],[3,30,"International Day of Zero Waste",0],[4,22,"Earth Day",0],[5,22,"Biodiversity Day",0],[6,5,"World Environment Day",1],[6,8,"World Oceans Day",1],[7,3,"Plastic Bag Free Day",1],[8,12,"World Elephant Day",1],[9,18,"World Cleanup Day (3rd Saturday of Sept)",0],[10,10,"Mazingira Day: national tree-growing holiday",1]];
+let calKe=0;function calF(k){calKe=k;$("calAll").classList.toggle("on",!k);$("calKe").classList.toggle("on",!!k);renderCal()}
+function renderCal(){const t=new Date();t.setHours(0,0,0,0);const L=CAL.filter(c=>!calKe||c[3]).map(c=>{let d=new Date(t.getFullYear(),c[0]-1,c[1]);if(d<t)d=new Date(t.getFullYear()+1,c[0]-1,c[1]);return{d,n:c[2],k:c[3],days:Math.round((d-t)/864e5)}}).sort((a,b)=>a.d-b.d);$("calList").innerHTML=L.map((c,i)=>'<div class="row"><div>'+(c.k?'<span class="tag ke">KENYA</span>':'')+'<b>'+c.n+'</b><br><small class="note">'+c.d.toLocaleDateString("en-KE",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+'</small></div><span class="tag">'+(c.days==0?'Today':i==0?'Next · '+c.days+'d':'in '+c.days+'d')+'</span></div>').join("")+'<p class="note">Mazingira Day falls on 10 Oct and is part of Kenya’s 15 Billion Tree Growing Programme (2022–2032).</p>'}
+const PC=[["Kenya 🇰🇪",0.37],["Tanzania",0.30],["India",2.2],["World avg",4.6],["UK",5.0],["South Africa",7.19],["China",8.89],["USA",14.5],["Australia",15.01]];
+let pcSel=7;function renderPc(){$("pcBars").innerHTML=PC.map((p,i)=>'<div class="pc'+(i==pcSel?' sel':'')+'" onclick="pcSel='+i+';renderPc()"><span style="width:92px">'+p[0]+'</span><div class="bar"><div style="width:'+p[1]/15.01*100+'%"></div></div><span>'+p[1]+'</span></div>').join("");const p=PC[pcSel];$("pcTxt").textContent=pcSel==0?"This is the benchmark: about 370 kg of CO₂ per Kenyan per year.":"One person in "+p[0]+" emits as much as about "+Math.round(p[1]/0.37)+" Kenyans."}
+const TILES=[["38.2 Gt","Fossil CO₂ projected for 2026, about 0.4% below 2025"],["43.3 Gt","Total CO₂ including land use, a record high"],["427.7 ppm","Atmospheric CO₂ in 2026, 54% above pre-industrial"],["0.37 t","Kenya’s CO₂ per person (2024)"],["~204,000 t","Glass waste Kenya makes yearly; about 30% recovered"],["17.2 M","Trees targeted for Mazingira Day 2026"]];
+const NEWS=[["Research","Global Carbon Budget 2026","Fossil emissions dip, partly due to an oil shock rather than lasting clean-energy gains. China is about 32% of the total; India is rising.","https://news.exeter.ac.uk/faculty-of-environment-science-and-economy/fossil-co2-emissions-decrease-in-2026/","Univ. of Exeter"],["Analysis","Why 2026 fossil CO₂ is dipping","Carbon Brief breaks down the country and fuel trends behind the new figures.","https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-Iran-conflict-hits-oil-use","Carbon Brief"],["Kenya growth","A Nairobi glass recycler scales up","Output grew from 80 to 300 tonnes of cullet a month and staff from 60 to 140.","https://www.worldbank.org/en/news/feature/2025/11/20/from-grant-to-growth-how-a-kenyan-recycler-built-jobs-from-broken-glass","World Bank"],["Kenya","Mazingira Week 2026 tree drive","National event in Trans Nzoia with a synchronised planting and a 17.2 million tree target.","https://www.standardmedia.co.ke/environment-climate/article/2001559490/kenya-targets-1724-million-trees-as-mazingira-day-drive-ta","The Standard"],["Policy paper","Strengthening refill and reuse in Kenya","Greenpeace Africa’s policy recommendations for refill systems in Kenya’s framework.","https://www.greenpeace.org/static/planet4-africa-stateless/2026/08/120b04fd-policy-recommendations-strengthening-refill-and-reuse-systems-in-kenyas-environmental-framework.pdf","Greenpeace Africa"],["Kenya growth","Greenthing turns waste into brands","Upcycled glass, fabric and plastic now exported, processing over 4,000 bottles a month.","https://globalvoices.org/2025/05/17/nelly-gesare-turns-trash-into-treasure-highlighting-the-potential-of-sustainability-driven-businesses-in-africa/","Global Voices"]];
+function renderIns(){$("insTiles").innerHTML=TILES.map(t=>'<div class="stat"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>').join("");renderPc();$("news").innerHTML=NEWS.map(n=>'<div class="row"><div><span class="tag">'+n[0]+'</span><a class="src" href="'+n[3]+'" target="_blank" rel="noopener">'+n[1]+'</a><br><small class="note">'+n[2]+' · '+n[4]+'</small></div></div>').join("")}
+/* ---- gamification layer ---- */
+S.badges=S.badges||[];S.d=S.d||{day:"",n:0,kg:0,a:[]};S.qdone=S.qdone||[];S.spent=S.spent||0;S.qtot=S.qtot||0;S.glass=S.glass||0;S.wk=S.wk||{k:"",n:0,c:0};
+let booted=false;
+const QD=[["Log 3 eco actions",40,d=>d.n>=3],["Save 2 kg of CO₂",40,d=>d.kg>=2],["Travel green: matatu, walk or cycle",30,d=>d.a.includes(0)||d.a.includes(1)],["Cut waste: recycle, compost or return glass",30,d=>[3,5,8].some(x=>d.a.includes(x))],["Try 3 different actions",50,d=>new Set(d.a).size>=3],["Go clean: clean jiko or solar",30,d=>d.a.includes(2)||d.a.includes(7)]];
+const ACH=[["first","🌱","First Step","Log your first action",()=>S.n>=1],["ten","🔁","Habit Builder","Log 10 actions",()=>S.n>=10],["s3","🔥","On Fire","3-day streak",()=>S.streak>=3],["s7","⚡","Week Warrior","7-day streak",()=>S.streak>=7],["k10","🌍","10 kg Club","Save 10 kg CO₂",()=>S.kg>=10],["k50","🏆","Climate Champion","Save 50 kg CO₂",()=>S.kg>=50],["tree","🌳","Tree Hugger","Plant a tree",()=>S.trees>=1],["glass","🍾","Chupa Hero","Return glass 3 times",()=>S.glass>=3],["quest","🎯","Quest Master","Complete 5 quests",()=>S.qtot>=5],["ev","🤝","Community Voice","RSVP to an event",()=>S.rsvp.length>=1],["shop","🛍️","Eco Shopper","Redeem a voucher",()=>S.spent>0],["lv5","🌲","Mti Level","Reach level 5",()=>lvOf()>=5]];
+const LVN=["Mbegu · Seed","Mche · Seedling","Chipukizi · Sprout","Kijana · Sapling","Mti · Tree","Mlinzi · Guardian","Msitu · Forest","Shujaa · Eco Hero"];
+const COUNTIES=["Nairobi","Mombasa","Kisumu","Nakuru","Uasin Gishu","Kiambu","Machakos","Kisii","Nyeri","Kakamega","Other"];
+const todayK=()=>new Date().toDateString();
+const mult=()=>1+Math.min(.5,Math.floor(S.streak/3)*.1);
+const xp=()=>S.pts+S.spent;
+const lvOf=()=>Math.floor(Math.sqrt(xp()/25))+1;
+const lvName=l=>LVN[Math.min(7,l-1)];
+function dayInit(){if(S.d.day!==todayK()){S.d={day:todayK(),n:0,kg:0,a:[]};S.qdone=[]}}
+function weekInit(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));const k=d.toDateString();if(S.wk.k!==k)S.wk={k,n:0,c:0}}
+function todaysQ(){const n=Math.floor(Date.now()/864e5);return[0,2,4].map(o=>(n+o)%6)}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function confetti(n=30){const c=["#0f7a3d","#2fb463","#f2b705","#c8372d","#111"];for(let i=0;i<n;i++){const e=document.createElement("i");e.className="cf";e.style.cssText="left:"+Math.random()*100+"vw;background:"+c[i%5]+";animation-delay:"+Math.random()*.4+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),2500)}}
+function showModal(h){$("mbox").innerHTML=h;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+function lvlUp(l){confetti(45);showModal('<div style="font-size:52px">🎉</div><h2 style="margin:4px 0">Level '+l+'!</h2><p>You are now <b>'+lvName(l)+'</b>.</p><button class="btn" style="background:var(--g1);color:#fff" onclick="closeModal()">Asante!</button>')}
+function openProfile(){S.seen=1;showModal('<h2 style="margin-top:0">Karibu! 🌿</h2><p class="note">Tell us who is going green.</p><input class="inp" id="pn" maxlength="24" placeholder="Your name" value="'+esc(S.name||"")+'"><select class="inp" id="pc">'+COUNTIES.map(c=>'<option'+(c==S.county?' selected':'')+'>'+c+'</option>').join("")+'</select><button class="btn" style="background:var(--g1);color:#fff" onclick="saveProfile()">Save</button> <button class="chip" onclick="closeModal()">Later</button><p><button class="chip" id="rbtn" onclick="resetAll()">Reset my progress</button></p>')}
+function saveProfile(){S.name=$("pn").value.trim().slice(0,24);S.county=$("pc").value;save();closeModal();render()}
+let rc=0;function resetAll(){if(!rc){rc=1;$("rbtn").textContent="Tap again to confirm";return}try{localStorage.removeItem("kijani");localStorage.removeItem("kijani_ev")}catch(e){}location.reload()}
+function share(){const t="I’ve saved "+S.kg+" kg of CO₂ on Kijani 🌿 Join me!";if(navigator.share)navigator.share({title:"Kijani",text:t,url:location.href}).catch(()=>{});else{try{navigator.clipboard.writeText(t+" "+location.href);toast("Copied to clipboard")}catch(e){toast("Copy the link from the address bar")}}}
+function claimW(){if(S.wk.n>=10&&!S.wk.c){S.wk.c=1;S.pts+=150;addBlock("QUEST","Weekly challenge +150 pts");confetti(40);toast("🎉 +150 pts weekly bonus");save();render()}}
+function checkAch(){ACH.forEach(a=>{if(!S.badges.includes(a[0])&&a[4]()){S.badges.push(a[0]);if(booted){toast(a[1]+" Badge unlocked: "+a[2]);confetti(18)}save()}})}
+/* wrap existing actions */
+const _la=logAct;logAct=function(i){dayInit();weekInit();const k0=S.kg;_la(i);const bonus=Math.round(Math.round(ACTS[i][2]*10)*(mult()-1));
+if(bonus>0){S.pts+=bonus;toast("🔥 Streak boost +"+bonus+" pts")}
+S.d.n++;S.d.kg+=S.kg-k0;S.d.a.push(i);S.wk.n++;if(i==8)S.glass++;
+todaysQ().forEach(q=>{if(!S.qdone.includes(q)&&QD[q][2](S.d)){S.qdone.push(q);S.pts+=QD[q][1];S.qtot++;addBlock("QUEST",QD[q][0]+" +"+QD[q][1]+" pts");toast("🎯 Quest complete +"+QD[q][1]+" pts");confetti(22)}});
+save();render()};
+const _rd=redeem;redeem=function(i){const b=S.pts;_rd(i);S.spent+=Math.max(0,b-S.pts);save();render()};
+function extra(){const l=lvOf();if(S.lv===undefined)S.lv=l;if(l>S.lv){S.lv=l;if(booted)lvlUp(l)}checkAch();
+$("me").textContent=(S.name?S.name+" · ":"")+"Lv "+l;
+const lo=25*(l-1)**2,hi=25*l*l,p=Math.min(1,(xp()-lo)/(hi-lo));
+$("prof").innerHTML='<div style="display:flex;gap:14px;align-items:center"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--g2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(p*213.6).toFixed(1)+' 214" transform="rotate(-90 42 42)"/><text x="42" y="49" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">'+l+'</text></svg><div><b style="font-size:18px">'+esc(S.name||"Eco Warrior")+'</b><br><span class="note">'+(S.county?esc(S.county)+" · ":"")+lvName(l)+'</span><br><span class="tag">🔥 '+S.streak+'-day streak</span><span class="tag">x'+mult().toFixed(1)+' boost</span></div></div><p class="note">'+(hi-xp())+' XP to level '+(l+1)+'. A 3-day streak gives +10% points, up to +50%.</p><button class="chip" onclick="share()">Share my impact</button> <button class="chip" onclick="openProfile()">Edit profile</button>';
+$("quests").innerHTML=todaysQ().map(q=>{const d=S.qdone.includes(q);return'<div class="row"><span>'+(d?'✅':'⬜')+' '+QD[q][0]+'</span><span class="tag">'+(d?'Done':'+'+QD[q][1]+' pts')+'</span></div>'}).join("");
+const w=S.wk;$("weekly").innerHTML='<h3 style="margin-top:0">Msitu Week challenge</h3><p>Log 10 eco actions this week for a 150 pt bonus.</p><div class="bar"><div style="width:'+Math.min(100,w.n*10)+'%"></div></div><p class="note">'+Math.min(w.n,10)+' / 10 actions</p>'+(w.c?'<span class="tag">Claimed ✓</span>':'<button class="btn" style="background:var(--g1);color:#fff" '+(w.n>=10?'':'disabled')+' onclick="claimW()">Claim 150 pts</button>');
+$("ach").innerHTML=ACH.map(a=>'<div class="stat" style="opacity:'+(S.badges.includes(a[0])?1:.4)+'"><b>'+a[1]+'</b><span><b>'+a[2]+'</b><br>'+a[3]+'</span></div>').join("");
+$("eq").innerHTML=[[(S.kg/21).toFixed(1),"trees’ yearly CO₂ absorption"],[Math.round(S.kg/.2),"km of driving avoided"],[Math.round(S.kg/.008).toLocaleString(),"phone charges’ worth"],[(S.kg/3.7).toFixed(1)+"%","of a Kenyan’s yearly CO₂"]].map(e=>'<div class="stat"><b>'+e[0]+'</b><span>'+e[1]+'</span></div>').join("");
+const m=document.querySelector(".lb.me span:nth-child(2)");if(m&&S.name)m.textContent=S.name.slice(0,10)}
+const _r=render;render=function(){_r();dayInit();weekInit();extra()};
+
+render();renderRec();renderEv();renderCal();renderIns();
+booted=true;if(!S.seen){S.seen=1;save();openProfile()}
+</script>
+</body>
+</html>
